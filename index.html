@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nursing Career Compass - Định Hướng Điều Dưỡng 4.0</title>
+    
+    <!-- Fonts: Plus Jakarta Sans (Modern, Clean, Medical Standard) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN for instant usage) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons (Thin stroke icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Config for Medical Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488', /* Teal Primary */
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        slate: {
+                            850: '#1e293b'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 15px rgba(13, 148, 136, 0.2)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            scroll-behavior: smooth;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="text-slate-600 antialiased">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer">
+                <div class="w-10 h-10 bg-medical-600 rounded-lg flex items-center justify-center text-white shadow-glow">
+                    <i data-lucide="activity" stroke-width="2"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-800 leading-none tracking-tight">CAREER<span class="text-medical-600">PATH</span></h1>
+                    <span class="text-[10px] font-bold text-slate-400 tracking-[0.2em] uppercase">Nursing Compass</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-500">
+                <a href="#home" class="hover:text-medical-600 transition-colors">Trang chủ</a>
+                <a href="#consult" class="hover:text-medical-600 transition-colors">Tư vấn AI</a>
+                <a href="#roadmap" class="hover:text-medical-600 transition-colors">Lộ trình</a>
+                <a href="#stories" class="hover:text-medical-600 transition-colors">Tâm sự nghề</a>
+                <button class="bg-medical-600 hover:bg-medical-700 text-white px-5 py-2.5 rounded-full transition-all shadow-lg shadow-medical-600/20 font-semibold">
+                    Định hướng ngay
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-medical-50/50 -z-10 skew-x-12 transform origin-top-right"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                <!-- Text Content -->
+                <div class="lg:w-1/2 fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-medical-50 border border-medical-100 text-medical-700 text-xs font-bold uppercase tracking-wider mb-6">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        Chuẩn Y Khoa Quốc Tế
+                    </div>
+                    <h1 class="text-4xl lg:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+                        Kiến Tạo Tương Lai <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-medical-600 to-teal-400">Ngành Điều Dưỡng</span>
+                    </h1>
+                    <p class="text-lg text-slate-500 mb-8 leading-relaxed max-w-lg">
+                        Không chỉ là một công việc, điều dưỡng là sự kết hợp giữa khoa học chính xác và nghệ thuật chăm sóc. Khám phá lộ trình phù hợp nhất với tính cách và năng lực của bạn.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#consult" class="flex items-center justify-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-slate-800 transition-all shadow-xl">
+                            <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                            Tư vấn thông minh
+                        </a>
+                        <a href="#roadmap" class="flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-xl font-semibold hover:bg-slate-50 transition-all">
+                            Xem lộ trình lương
+                        </a>
+                    </div>
+                    
+                    <div class="mt-10 flex items-center gap-6 text-sm text-slate-500 font-medium">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="text-medical-600 w-5 h-5"></i> Đào tạo liên tục
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="text-medical-600 w-5 h-5"></i> Thu nhập ổn định
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Content -->
+                <div class="lg:w-1/2 relative fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-medical-900/10 border-4 border-white">
+                        <!-- Real Professional Nurse Image -->
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                             alt="Điều dưỡng chuyên nghiệp chăm sóc bệnh nhân" 
+                             class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute bottom-6 left-6 bg-white/95 backdrop-blur px-5 py-3 rounded-xl shadow-lg border border-slate-100 flex items-center gap-4">
+                            <div class="bg-green-100 p-2 rounded-full text-green-600">
+                                <i data-lucide="trending-up" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-semibold uppercase">Cơ hội việc làm</p>
+                                <p class="text-lg font-bold text-slate-800">Tăng 45%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decor Elements -->
+                    <div class="absolute -z-10 -bottom-10 -right-10 w-64 h-64 bg-medical-100 rounded-full blur-3xl opacity-60"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI CONSULTANT SECTION -->
+    <section id="consult" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-medical-600 font-bold tracking-wider text-xs uppercase">AI Career Advisor</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2 mb-4">Định Hướng Nghề Nghiệp Thông Minh</h2>
+                <p class="text-slate-500 text-lg">Hệ thống phân tích dựa trên dữ liệu thực tế về tính cách, năng lực và mục tiêu để đưa ra lời khuyên chính xác nhất cho bạn.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-10 items-stretch">
+                <!-- Form Input -->
+                <div class="lg:w-5/12">
+                    <div class="bg-slate-50 border border-slate-200 p-8 rounded-3xl h-full shadow-soft">
+                        <div class="flex items-center gap-3 mb-8">
+                            <div class="p-3 bg-white rounded-xl shadow-sm border border-slate-100">
+                                <i data-lucide="stethoscope" class="text-medical-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800">Thông tin của bạn</h3>
+                        </div>
+
+                        <form id="consultForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Trình độ hiện tại</label>
+                                <div class="relative">
+                                    <select id="level" class="w-full pl-4 pr-10 py-3 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none appearance-none transition-all cursor-pointer">
+                                        <option value="student">Học sinh / Sinh viên</option>
+                                        <option value="intermediate">Trung cấp Điều dưỡng</option>
+                                        <option value="college">Cao đẳng Điều dưỡng</option>
+                                        <option value="bachelor">Cử nhân Đại học</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="absolute right-4 top-3.5 text-slate-400 w-5 h-5 pointer-events-none"></i>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Mục tiêu nghề nghiệp</label>
+                                <div class="relative">
+                                    <select id="goal" class="w-full pl-4 pr-10 py-3 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none appearance-none transition-all cursor-pointer">
+                                        <option value="care">Chăm sóc bệnh nhân trực tiếp (Lâm sàng)</option>
+                                        <option value="manage">Quản lý & Lãnh đạo</option>
+                                        <option value="tech">Kỹ thuật cao (ICU/Gây mê)</option>
+                                        <option value="edu">Giảng dạy & Nghiên cứu</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="absolute right-4 top-3.5 text-slate-400 w-5 h-5 pointer-events-none"></i>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Thế mạnh nổi bật nhất</label>
+                                <div class="relative">
+                                    <select id="strength" class="w-full pl-4 pr-10 py-3 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-medical-500 focus:border-medical-500 outline-none appearance-none transition-all cursor-pointer">
+                                        <option value="empathy">Thấu cảm & Giao tiếp tốt</option>
+                                        <option value="detail">Tỉ mỉ & Chính xác tuyệt đối</option>
+                                        <option value="calm">Bình tĩnh & Chịu áp lực cao</option>
+                                        <option value="organize">Tổ chức & Sắp xếp khoa học</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="absolute right-4 top-3.5 text-slate-400 w-5 h-5 pointer-events-none"></i>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="analyzeProfile()" class="w-full bg-medical-600 text-white font-bold py-4 rounded-xl hover:bg-medical-700 transition-all shadow-lg shadow-medical-600/30 flex items-center justify-center gap-2 mt-4">
+                                <span id="btnText">Phân tích lộ trình</span>
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Result Display -->
+                <div class="lg:w-7/12 relative">
+                    <!-- Loading State (Hidden by default) -->
+                    <div id="loadingState" class="hidden absolute inset-0 bg-white/80 backdrop-blur-sm z-20 flex flex-col items-center justify-center rounded-3xl">
+                        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-medical-600 mb-4"></div>
+                        <p class="text-medical-700 font-semibold animate-pulse">AI đang phân tích dữ liệu...</p>
+                    </div>
+
+                    <!-- Default/Result View -->
+                    <div id="resultCard" class="bg-slate-900 text-white rounded-3xl p-8 lg:p-10 h-full shadow-2xl relative overflow-hidden flex flex-col justify-center">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-medical-500 rounded-full blur-[100px] opacity-20"></div>
+                        
+                        <!-- Initial Content -->
+                        <div id="initialContent" class="text-center opacity-80 py-10">
+                            <i data-lucide="microscope" class="w-20 h-20 mx-auto text-slate-600 mb-6 stroke-1"></i>
+                            <h3 class="text-2xl font-bold mb-2">Chưa có dữ liệu</h3>
+                            <p class="text-slate-400">Vui lòng chọn thông tin bên trái để nhận lộ trình phù hợp.</p>
+                        </div>
+
+                        <!-- Dynamic Content (Hidden by default) -->
+                        <div id="dynamicContent" class="hidden relative z-10 space-y-6 fade-in-up">
+                            <div class="flex justify-between items-start border-b border-slate-700 pb-6">
+                                <div>
+                                    <p class="text-medical-400 text-xs font-bold uppercase tracking-widest mb-1">Vị trí phù hợp nhất</p>
+                                    <h2 class="text-3xl font-bold text-white" id="roleTitle">Điều Dưỡng Lâm Sàng</h2>
+                                </div>
+                                <div class="bg-medical-600/20 border border-medical-500/30 px-4 py-2 rounded-lg text-medical-300 font-bold text-xl">
+                                    <span id="matchRate">95%</span> Match
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                                    <div class="flex items-center gap-2 mb-2 text-medical-300 font-semibold">
+                                        <i data-lucide="dollar-sign" class="w-4 h-4"></i> Mức lương dự kiến
+                                    </div>
+                                    <p class="text-white text-lg" id="salaryRange">8 - 15 Triệu + Phụ cấp</p>
+                                </div>
+                                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                                    <div class="flex items-center gap-2 mb-2 text-medical-300 font-semibold">
+                                        <i data-lucide="award" class="w-4 h-4"></i> Yêu cầu cốt lõi
+                                    </div>
+                                    <p class="text-white text-sm" id="coreSkill">Kỹ năng tiêm truyền, giao tiếp</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-blue-900/30 p-5 rounded-xl border-l-4 border-blue-500">
+                                <p class="text-blue-200 text-xs font-bold uppercase mb-2 flex items-center gap-2">
+                                    <i data-lucide="brain" class="w-4 h-4"></i> Tình huống giả định
+                                </p>
+                                <p class="text-white italic text-sm leading-relaxed" id="scenario">
+                                    "Bệnh nhân đột ngột khó thở. Bạn bình tĩnh kiểm tra SpO2, cho thở oxy, báo bác sĩ và chuẩn bị xe cấp cứu trong 2 phút. Sự bình tĩnh của bạn đã cứu sống bệnh nhân."
+                                </p>
+                            </div>
+
+                            <div class="pt-4">
+                                <h4 class="text-slate-300 text-sm font-bold mb-3 uppercase">Lộ trình thăng tiến</h4>
+                                <div class="flex items-center gap-2 text-xs md:text-sm text-slate-400">
+                                    <span class="px-3 py-1 bg-slate-800 rounded-full border border-slate-700">Thực tập</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    <span class="px-3 py-1 bg-slate-800 rounded-full border border-slate-700 text-white font-bold" id="currentLevel">ĐD Viên</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    <span class="px-3 py-1 bg-medical-900/50 text-medical-200 rounded-full border border-medical-800">ĐD Trưởng</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAREER ROADMAP SECTION -->
+    <section id="roadmap" class="py-20 bg-medical-50/50">
+        <div class="container mx-auto px-6">
+            <div class="mb-12 flex flex-col md:flex-row justify-between items-end gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-2">Lộ Trình & Thu Nhập</h2>
+                    <p class="text-slate-500">Các hướng phát triển chuyên sâu trong ngành Điều dưỡng</p>
+                </div>
+                <a href="#" class="text-medical-700 font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                    Xem chi tiết <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-xl transition-all border border-slate-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Lâm sàng">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-md text-xs font-bold text-slate-800">Phổ biến nhất</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">Điều Dưỡng Lâm Sàng</h3>
+                        <p class="text-xs text-slate-500 mb-4">Chăm sóc trực tiếp tại các khoa.</p>
+                        <div class="flex items-center gap-2 text-medical-700 font-bold bg-medical-50 p-2 rounded-lg">
+                            <i data-lucide="banknote" class="w-4 h-4"></i> 8 - 15 Triệu
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-xl transition-all border border-slate-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="ICU">
+                        <div class="absolute top-4 left-4 bg-blue-50/90 backdrop-blur px-3 py-1 rounded-md text-xs font-bold text-blue-800">Kỹ thuật cao</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">Điều Dưỡng ICU/GMHS</h3>
+                        <p class="text-xs text-slate-500 mb-4">Hồi sức cấp cứu, phòng mổ.</p>
+                        <div class="flex items-center gap-2 text-medical-700 font-bold bg-medical-50 p-2 rounded-lg">
+                            <i data-lucide="banknote" class="w-4 h-4"></i> 15 - 25 Triệu
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-xl transition-all border border-slate-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Quản lý">
+                        <div class="absolute top-4 left-4 bg-purple-50/90 backdrop-blur px-3 py-1 rounded-md text-xs font-bold text-purple-800">Lãnh đạo</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">Quản Lý Điều Dưỡng</h3>
+                        <p class="text-xs text-slate-500 mb-4">Điều dưỡng trưởng khoa/bệnh viện.</p>
+                        <div class="flex items-center gap-2 text-medical-700 font-bold bg-medical-50 p-2 rounded-lg">
+                            <i data-lucide="banknote" class="w-4 h-4"></i> 20 - 40 Triệu
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-xl transition-all border border-slate-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Giảng dạy">
+                        <div class="absolute top-4 left-4 bg-amber-50/90 backdrop-blur px-3 py-1 rounded-md text-xs font-bold text-amber-800">Học thuật</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">Giảng Viên/Nghiên Cứu</h3>
+                        <p class="text-xs text-slate-500 mb-4">Đào tạo sinh viên tại trường Y.</p>
+                        <div class="flex items-center gap-2 text-medical-700 font-bold bg-medical-50 p-2 rounded-lg">
+                            <i data-lucide="banknote" class="w-4 h-4"></i> 12 - 30 Triệu
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFESSIONS SECTION -->
+    <section id="stories" class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Tâm Sự Nghề Điều Dưỡng</h2>
+                <div class="w-20 h-1 bg-medical-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Story 1 -->
+                <div class="relative bg-slate-50 p-8 rounded-3xl border border-slate-100">
+                    <i data-lucide="quote" class="absolute top-6 right-6 text-medical-200 w-10 h-10 fill-current"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1595248557345-0d22588c830c?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="w-14 h-14 rounded-full object-cover border-2 border-white shadow-md" alt="Avatar">
+                        <div>
+                            <h4 class="font-bold text-slate-900">Nguyễn T. Lan</h4>
+                            <p class="text-xs text-slate-500">Điều dưỡng Nhi - 5 năm kinh nghiệm</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 italic leading-relaxed">
+                        "Có những đêm trực trắng đêm, chân mỏi rã rời. Nhưng khi thấy em bé sơ sinh tím tái cất tiếng khóc chào đời khỏe mạnh, hay nụ cười của bệnh nhân khi xuất viện, mọi mệt mỏi đều tan biến. Nghề này lấy đi nhiều nước mắt, nhưng trả lại những nụ cười vô giá."
+                    </p>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="relative bg-slate-50 p-8 rounded-3xl border border-slate-100">
+                    <i data-lucide="quote" class="absolute top-6 right-6 text-medical-200 w-10 h-10 fill-current"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="w-14 h-14 rounded-full object-cover border-2 border-white shadow-md" alt="Avatar">
+                        <div>
+                            <h4 class="font-bold text-slate-900">Trần Minh Đức</h4>
+                            <p class="text-xs text-slate-500">Điều dưỡng ICU - 3 năm kinh nghiệm</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 italic leading-relaxed">
+                        "Làm ICU là cuộc chiến giành giật sự sống từng giây. Áp lực khủng khiếp, đòi hỏi sự chính xác tuyệt đối. Nhưng chính áp lực đó tôi luyện tôi thành một người đàn ông bản lĩnh. Tôi tự hào về màu áo blouse mình đang mặc."
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center bg-medical-50 rounded-2xl p-8 border border-medical-100">
+                <h3 class="text-xl font-bold text-medical-900 mb-2">Bạn có câu chuyện muốn chia sẻ?</h3>
+                <p class="text-medical-700 mb-6 text-sm">Hãy truyền cảm hứng cho thế hệ điều dưỡng tương lai.</p>
+                <button class="bg-white border border-medical-200 text-medical-700 px-6 py-2 rounded-full font-medium hover:bg-medical-50 transition-colors">
+                    Gửi tâm sự của bạn
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-2 mb-6 text-white">
+                <i data-lucide="activity" class="text-medical-500"></i>
+                <span class="font-bold text-xl">CAREERPATH NURSING</span>
+            </div>
+            <p class="text-sm mb-8 max-w-lg mx-auto">
+                Nền tảng định hướng nghề nghiệp chuyên sâu dành riêng cho ngành Điều dưỡng Việt Nam. Kết nối tri thức, nâng tầm y đức.
+            </p>
+            <div class="flex justify-center gap-6 text-sm font-medium">
+                <a href="#" class="hover:text-white transition-colors">Về chúng tôi</a>
+                <a href="#" class="hover:text-white transition-colors">Chính sách bảo mật</a>
+                <a href="#" class="hover:text-white transition-colors">Liên hệ</a>
+            </div>
+            <p class="text-xs mt-10 opacity-50">© 2024 Designed with Medical Standards. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // AI Analysis Logic
+        function analyzeProfile() {
+            // Get inputs
+            const level = document.getElementById('level').value;
+            const goal = document.getElementById('goal').value;
+            const strength = document.getElementById('strength').value;
+
+            // UI Loading State
+            document.getElementById('initialContent').classList.add('hidden');
+            document.getElementById('loadingState').classList.remove('hidden');
+            document.getElementById('dynamicContent').classList.add('hidden');
+            
+            // Logic Decision Tree (Mock AI)
+            let result = {
+                title: "Điều Dưỡng Đa Khoa",
+                match: 85,
+                salary: "8 - 12 Triệu",
+                skill: "Chăm sóc toàn diện",
+                scenario: "Chăm sóc bệnh nhân sau phẫu thuật, theo dõi sinh hiệu và hỗ trợ vệ sinh cá nhân.",
+                currentRole: "ĐD Viên"
+            };
+
+            // Simple Logic Engine based on "Goal" and "Strength"
+            if (goal === 'tech' && strength === 'detail') {
+                result = {
+                    title: "Điều Dưỡng Gây Mê / ICU",
+                    match: 98,
+                    salary: "15 - 25 Triệu + Phụ cấp",
+                    skill: "Vận hành máy thở, theo dõi monitor",
+                    scenario: "Bệnh nhân đa chấn thương nhập viện. Bạn thiết lập đường truyền tĩnh mạch trung tâm, lắp máy thở và theo dõi sát sao từng nhịp tim dưới áp lực cao.",
+                    currentRole: "ĐD Hồi Sức"
+                };
+            } else if (goal === 'manage' && strength === 'organize') {
+                result = {
+                    title: "Quản Lý / Điều Dưỡng Trưởng",
+                    match: 94,
+                    salary: "20 - 35 Triệu",
+                    skill: "Quản lý nhân sự, phân công ca trực",
+                    scenario: "Khoa quá tải bệnh nhân, nhân viên y tế kiệt sức. Bạn điều phối lại lịch trực hợp lý, động viên tinh thần và giải quyết khiếu nại của người nhà bệnh nhân một cách khéo léo.",
+                    currentRole: "ĐD Trưởng Ca"
+                };
+            } else if (goal === 'edu') {
+                result = {
+                    title: "Giảng Viên Điều Dưỡng",
+                    match: 90,
+                    salary: "12 - 20 Triệu + NCKH",
+                    skill: "Sư phạm y học, nghiên cứu",
+                    scenario: "Hướng dẫn sinh viên thực tập kỹ thuật tiêm tĩnh mạch. Bạn không chỉ dạy kỹ thuật mà còn truyền đạt thái độ ân cần cần có của người thầy thuốc.",
+                    currentRole: "Giảng Viên"
+                };
+            } else if (strength === 'empathy') {
+                result = {
+                    title: "Điều Dưỡng Chăm Sóc Giảm Nhẹ",
+                    match: 96,
+                    salary: "10 - 18 Triệu",
+                    skill: "Tâm lý trị liệu, chăm sóc giảm đau",
+                    scenario: "Bệnh nhân ung thư giai đoạn cuối đau đớn và sợ hãi. Bạn không chỉ dùng thuốc giảm đau mà còn nắm tay, lắng nghe và an ủi giúp họ bình an hơn.",
+                    currentRole: "ĐD CSGN"
+                };
+            }
+
+            // Simulate AI Processing Delay (1.5s)
+            setTimeout(() => {
+                // Update UI with Result
+                document.getElementById('roleTitle').innerText = result.title;
+                document.getElementById('matchRate').innerText = result.match + "%";
+                document.getElementById('salaryRange').innerText = result.salary;
+                document.getElementById('coreSkill').innerText = result.skill;
+                document.getElementById('scenario').innerText = `"${result.scenario}"`;
+                document.getElementById('currentLevel').innerText = result.currentRole;
+
+                // Show Result
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('dynamicContent').classList.remove('hidden');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
